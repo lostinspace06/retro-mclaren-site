@@ -1,205 +1,207 @@
-body, html {
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    background: radial-gradient(circle at bottom, #fc4a1a 0%, #3d2e4a 40%, #191923 100%);
-    font-family: 'Press Start 2P', cursive, monospace;
-    color: #54fff9;
-    overflow: hidden;
-}
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
-.container {
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+body {
+  margin: 0;
+  height: 100vh;
+  background: url('./assets/retro_grid_bg.png') no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Press Start 2P', monospace;
+  color: #00f0fc;
+  user-select: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .window {
-    width: 95vw;
-    max-width: 1100px;
-    height: 90vh;
-    background: rgba(21,21,33,0.96);
-    border: 3px solid #24fefe;
-    border-radius: 18px;
-    box-shadow: 0 0 32px #0ff;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 14px;
-    box-sizing: border-box;
+  width: 900px;
+  height: 600px;
+  background-color: rgba(9, 31, 56, 0.6); /* Keep window translucent so grid visible behind */
+  border: 4px solid #00f0fc;
+  box-shadow: 0 0 20px #00f0fc;
+  display: grid;
+  grid-template-columns: 150px 1fr 150px;
+  grid-template-rows: 40px 1fr 80px;
+  grid-template-areas:
+    "header header header"
+    "sidebar center rightbar"
+    "footer footer footer";
+  color: #00f0fc;
+  position: relative;
+  z-index: 2;
 }
 
 .window-header {
-    border-bottom: 2px solid #24fefe;
-    padding-bottom: 6px;
-    margin-bottom: 12px;
-    text-align: left;
-    font-size: 24px;
-    font-family: 'Press Start 2P', cursive, monospace;
-    letter-spacing: 2px;
+  grid-area: header;
+  border-bottom: 3px solid #00f0fc;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  letter-spacing: 2px;
+  justify-content: space-between;
 }
 
-.window-main {
-    display: flex;
-    flex-direction: row;
-    flex: 1;
-    gap: 26px;
-    align-items: stretch;
-    min-height: 300px;
+.window-left-icons {
+  display: flex;
+  gap: 8px;
+  color: #ffaa00;
+  font-size: 22px;
+  user-select: none;
 }
 
-.sidebar, .rightbar {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    min-width: 120px;
+.window-title {
+  font-weight: bold;
+  user-select: none;
+  flex: 1;
+  padding-left: 15px;
 }
+
+.window-controls button {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #ffaa00;
+  background: #220000;
+  margin-left: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  border-right: 3px solid #00f0fc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+  gap: 10px;
+  position: relative;
+  z-index: 4;
+}
+
+.rightbar {
+  grid-area: rightbar;
+  border-left: 3px solid #00f0fc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  gap: 12px;
+  position: relative;
+  z-index: 4;
+}
+
+/* THIS IS UPDATED - FULL TRANSPARENT center-area WITHOUT background color */
 
 .center-area {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 220px;
-    border: 3px solid #24fefe;
-    border-radius: 15px;
-    background: rgba(50,26,78,0.18);
+  grid-area: center;
+  background: none !important;  /* fully transparent */
+  background-color: transparent !important;
+  border-left: 3px solid #001030;
+  border-right: 3px solid #001030;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: visible;
+  z-index: 3;
 }
 
-.retro-btn {
-    border: 2.5px solid #15ffe4;
-    background: #212a3a;
-    color: #54fff9;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-size: 15px;
-    box-shadow: 0 2px #3438f9, 0 0 10px #0ff;
-    font-family: 'Press Start 2P', monospace;
-    letter-spacing: 1px;
-    cursor: pointer;
-    margin: 2px 0;
-    transition: background 0.2s;
+canvas#webgl {
+  width: 720px;
+  height: 380px;
+  display: block;
+  background: transparent !important;
+  outline: 4px solid #00f0fc;
+  user-select: none;
+  position: relative;
+  z-index: 2;
 }
 
-.retro-btn.orange {
-    background: #fc4a1a;
-    color: #ffe29f;
-    border-color: #fc4a1a;
-    box-shadow: 0 2px #fca401, 0 0 10px #fc4a1a;
+button.retro-btn {
+  width: 130px;
+  padding: 9px 0;
+  border: 3px solid #00f0fc;
+  background: #101f3d;
+  color: #00f0fc;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+button.retro-btn.b1 {
+  border-color: #ff00d9;
+  color: #ff00d9;
+}
+
+button.retro-btn.b2 {
+  border-color: #ffaa20;
+  color: #ffaa20;
+}
+
+button.retro-btn.orange-button {
+  border-color: #ffaa20;
+  background: #212c59;
+  color: #ffaa20;
+}
+
+button.retro-btn:hover {
+  background: #00f0fc;
+  color: #101f3d;
+  border-color: #ffaa00;
 }
 
 .counter {
-    background: #212a3a;
-    color: #54fff9;
-    border: 2px solid #15ffe4;
-    border-radius: 8px;
-    height: 38px;
-    width: 55px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    box-shadow: 0 0 7px #0ff;
+  font-size: 32px;
+  color: #00ffff;
+  border: 3px solid #ff0055;
+  padding: 5px 0;
+  text-align: center;
+  width: 130px;
+  user-select: none;
 }
 
-.check-label {
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
+.check-label, .check-label-right {
+  font-size: 16px;
+  padding-left: 8px;
+  color: #00f0fc;
+  user-select: none;
 }
 
 .slider-bar {
-    height: 10px;
-    width: 80px;
-    background: #131e2b;
-    border: 2px solid #24fefe;
-    border-radius: 20px;
-    margin-bottom: 11px;
+  width: 80px;
+  height: 10px;
+  background: linear-gradient(90deg, #00ffd4 60%, #ffaa20 100%);
+  border: 3px solid #01d0f0;
+  box-shadow: 0 0 6px #00ffd4;
+  margin-bottom: 16px;
 }
 
 .window-footer {
-    display: flex;
-    gap: 18px;
-    margin-top: 14px;
+  grid-area: footer;
+  border-top: 3px solid #00f0fc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffaa00;
+  position: relative;
+  z-index: 4;
 }
 
 .welcome-box {
-    background: #212a3a;
-    color: #ffe29f;
-    border: 3px solid #fc4a1a;
-    font-size: 24px;
-    font-family: 'Press Start 2P', cursive, monospace;
-    padding: 14px 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 16px #fc4a1a;
+  border: 3px solid #ffaa00;
+  padding: 12px 24px;
+  user-select: none;
 }
 
 .text-row {
-    background: #191923;
-    border: 2.5px solid #24fefe;
-    border-radius: 12px;
-    color: #54fff9;
-    font-size: 18px;
-    padding: 14px 18px;
-    min-width: 200px;
-    letter-spacing: 2px;
-}
-
-@keyframes scanline {
-  0% { background-position: 0 0; }
-  100% { background-position: 0 100%; }
-}
-.scanline-effect {
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(255, 255, 255, 0.1),
-    rgba(255, 255, 255, 0.1) 2px,
-    transparent 2px,
-    transparent 4px
-  );
-  animation: scanline 4s linear infinite;
-}
-
-/* Mobile Responsive */
-@media (max-width: 700px) {
-    .window {
-        width: 100vw;
-        max-width: 100vw;
-        height: 100vh;
-        max-height: 100vh;
-        padding: 4.5vw;
-        border-radius: 0;
-    }
-    .window-main {
-        flex-direction: column;
-        gap: 12px;
-    }
-    .sidebar, .rightbar {
-        flex-direction: row;
-        gap: 10px;
-        min-width: auto;
-    }
-    .center-area {
-        min-width: 94vw;
-        min-height: 120px;
-        border-radius: 8px;
-        padding: 5vw 0;
-    }
-    .welcome-box {
-        font-size: 15px;
-        padding: 10px 6px;
-    }
-    .text-row {
-        font-size: 12px;
-        padding: 8px 6px;
-    }
-    .retro-btn {
-        font-size: 11px;
-        padding: 6px 8px;
-    }
+  border: 3px solid #00f0fc;
+  padding: 12px 24px;
+  color: #00f0fc;
+  user-select: text;
 }

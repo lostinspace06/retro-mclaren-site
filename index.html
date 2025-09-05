@@ -2,40 +2,55 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Retro McLaren 3D</title>
+  <title>Retro McLaren Layered</title>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.155.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.155.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
-  <div class="container">
-    <div class="window">
-      <div class="window-header">
-        <span class="window-title">Rotating McLaren</span>
+  <div class="window">
+    <div class="window-header">
+      <div class="window-left-icons">
+        <span class="icon-star">★</span>
+        <span class="icon-save">💾</span>
       </div>
-      <div class="window-main">
-        <div class="sidebar">
-          <button id="backBtn" class="retro-btn">Back</button>
-          <button id="forwardBtn" class="retro-btn">Forward</button>
-          <button id="butionBtn1" class="retro-btn">Bution</button>
-          <button id="butionBtn2" class="retro-btn">Bution</button>
-          <div class="counter" id="counter">99</div>
-          <label class="check-label">
-            <input type="checkbox" id="wireframeCheck" /> CHECK
-          </label>
-        </div>
-        <div class="center-area">
-          <canvas id="webgl"></canvas>
-        </div>
-        <div class="rightbar">
-          <button id="orangeBtn" class="retro-btn orange">BUTTON</button>
-          <button id="textBtn" class="retro-btn">TEXT</button>
-          <div class="slider-bar"></div>
-        </div>
+      <div class="window-title">Rotating MLaren</div>
+      <div class="window-controls">
+        <button class="minimize"></button>
+        <button class="close"></button>
       </div>
-      <div class="window-footer">
-        <div class="welcome-box">WELCOME</div>
-        <div class="text-row" id="infoText">TEXT TEXT TEXT TEXT</div>
-      </div>
+    </div>
+    <div class="sidebar">
+      <button id="backBtn" class="retro-btn">Back</button>
+      <button id="forwardBtn" class="retro-btn">Porvoro</button>
+      <button id="butionBtn1" class="retro-btn b1">Bution</button>
+      <button id="butionBtn2" class="retro-btn b2">Bution</button>
+      <div class="counter" id="counter">99</div>
+      <label class="check-label">
+        <input type="checkbox" id="wireframeCheck" /> CHECK
+      </label>
+    </div>
+    <div class="center-area">
+      <canvas id="webgl"></canvas>
+    </div>
+    <div class="rightbar">
+      <div class="slider-bar"></div>
+      <label class="check-label-right">
+        <input type="checkbox" /> CHECK
+      </label>
+      <button id="orangeBtn" class="retro-btn orange-button">BUTTON</button>
+      <button id="textBtn" class="retro-btn">TEXT</button>
+    </div>
+    <div class="window-footer">
+      <div class="welcome-box">WELCOME</div>
+      <div class="text-row" id="infoText">Harshitha</div>
     </div>
   </div>
 
