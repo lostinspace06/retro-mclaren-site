@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Retro McLaren 3D</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="window">
+      <div class="window-header">
+        <span class="window-title">Rotating McLaren</span>
+      </div>
+      <div class="window-main">
+        <div class="sidebar">
+          <button id="backBtn" class="retro-btn">Back</button>
+          <button id="forwardBtn" class="retro-btn">Forward</button>
+          <button id="butionBtn1" class="retro-btn">Bution</button>
+          <button id="butionBtn2" class="retro-btn">Bution</button>
+          <div class="counter" id="counter">99</div>
+          <label class="check-label">
+            <input type="checkbox" id="wireframeCheck" /> CHECK
+          </label>
+        </div>
+        <div class="center-area">
+          <canvas id="webgl"></canvas>
+        </div>
+        <div class="rightbar">
+          <button id="orangeBtn" class="retro-btn orange">BUTTON</button>
+          <button id="textBtn" class="retro-btn">TEXT</button>
+          <div class="slider-bar"></div>
+        </div>
+      </div>
+      <div class="window-footer">
+        <div class="welcome-box">WELCOME</div>
+        <div class="text-row" id="infoText">TEXT TEXT TEXT TEXT</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
